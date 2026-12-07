@@ -1,73 +1,47 @@
-# Welcome to your Lovable project
+# Cosmic Desktop Flow: a web workspace launcher
 
-## Project info
+**A browser "desktop" that collects the web apps you use (portals, dashboards, tools) into one workspace. Launch each one as a tile into its own window, switch between them from a taskbar, and organise them into groups.**
 
-**URL**: https://lovable.dev/projects/fbe9f826-08ca-4041-9ebf-ccb000bd6aee
+![Workspace with app tiles for Flow Builder, Portal, Analytics and Monitoring, and a taskbar](docs/screenshots/workspace.png)
 
-## How can I edit this code?
+## Features
 
-There are several ways of editing your application.
+- **App tiles**: each app has a name, URL, emoji icon and colour. Click a tile to open the app in a window.
+- **Windows and taskbar**: open apps show in a taskbar. Windows can be minimised, restored, refreshed and closed, and the active window comes to the front.
+- **Settings**: add, edit and delete apps, and manage **groups** (for example Work, Productivity, Development) to organise them.
+- **User menu**: settings and log out from the avatar menu.
 
-**Use Lovable**
+![Settings: the app list with Add App, edit and delete](docs/screenshots/settings.png)
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/fbe9f826-08ca-4041-9ebf-ccb000bd6aee) and start prompting.
+> Apps open inside an `<iframe>`. Sites that send `X-Frame-Options: DENY` or a strict `frame-ancestors` policy (Google, GitHub, Notion and others) show a blank window. Point the tiles at your own internal tools and dashboards, which usually allow framing.
 
-Changes made via Lovable will be committed automatically to this repo.
+## Use cases
 
-**Use your preferred IDE**
+- A single start page for a team's internal portals and dashboards.
+- A kiosk or operations screen that switches between several web consoles.
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Tech stack
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+React 18, TypeScript, Vite, Tailwind CSS and shadcn/ui (Radix UI).
 
-Follow these steps:
+## Run it locally
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+```bash
+npm install
+npm run dev        # http://localhost:8080
+npm run build      # production build in dist/
 ```
 
-**Edit a file directly in GitHub**
+The sample apps and groups are defined at the top of [`src/pages/Index.tsx`](src/pages/Index.tsx). Apps you add in Settings live in memory and reset on reload.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Project layout
 
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/fbe9f826-08ca-4041-9ebf-ccb000bd6aee) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+```
+src/pages/Index.tsx            workspace state: apps, groups, windows, z-order
+src/components/Dashboard.tsx    tile grid
+src/components/AppTile.tsx      one app tile
+src/components/AppWindow.tsx    app window (iframe) with minimise, refresh and close
+src/components/Taskbar.tsx      taskbar of open apps
+src/components/Settings.tsx     manage apps and groups
+src/types/app.ts               App, Group and WindowPosition types
+```
